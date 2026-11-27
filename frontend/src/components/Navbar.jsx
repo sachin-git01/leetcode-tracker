@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
+import { BrandMark, LogOutIcon } from "./Icons";
 
 const Navbar = () => {
   const { user, isAuthenticated, logout } = useAuth();
   const [showConfirmSignOut, setShowConfirmSignOut] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -19,37 +21,33 @@ const Navbar = () => {
     <>
       <header className="app-navbar">
         <div className="navbar-inner">
-          {/* Brand Logo & Name */}
           <div className="navbar-brand">
             <div className="brand-icon-wrapper">
-              <span className="brand-icon">⚡</span>
+              <BrandMark size={16} />
             </div>
             <span className="brand-title">
               LeetCode <span className="brand-accent">Tracker</span>
             </span>
           </div>
 
-          {/* Right Auth / Profile Section (Only shown when logged in) */}
           <div className="navbar-actions">
             {isAuthenticated && user && (
               <div className="user-profile-badge">
                 <div className="user-avatar-wrapper">
-                  {user.picture ? (
+                  {user.picture && !imgError ? (
                     <img
                       src={user.picture}
                       alt={user.name}
                       className="user-avatar"
                       referrerPolicy="no-referrer"
-                      onError={(e) => {
-                        e.target.style.display = "none";
-                      }}
+                      onError={() => setImgError(true)}
                     />
                   ) : (
                     <div className="user-avatar-initials">
                       {user.name ? user.name.charAt(0).toUpperCase() : "U"}
                     </div>
                   )}
-                  <span className="user-status-dot" title="Connected to MongoDB Atlas" />
+                  <span className="user-status-dot" title="Synced with MongoDB Atlas" />
                 </div>
 
                 <div className="user-meta">
@@ -65,9 +63,10 @@ const Navbar = () => {
                   type="button"
                   className="sign-out-btn"
                   onClick={() => setShowConfirmSignOut(true)}
-                  title="Sign out of account"
+                  title="Sign out"
                 >
-                  Sign Out
+                  <LogOutIcon size={13} />
+                  <span>Sign out</span>
                 </button>
               </div>
             )}
@@ -75,32 +74,33 @@ const Navbar = () => {
         </div>
       </header>
 
-      {/* Sign Out Confirmation Modal */}
       {showConfirmSignOut && (
         <div className="modal-overlay" onClick={() => setShowConfirmSignOut(false)}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-icon-badge danger">🚪</div>
-            <h3>Sign Out?</h3>
+            <div className="modal-icon-badge danger">
+              <LogOutIcon size={18} />
+            </div>
+            <h3>Sign out of your workspace?</h3>
             <p>
-              Are you sure you want to sign out of <strong>{user?.email || "your account"}</strong>?
+              You are currently signed in as <strong>{user?.email || "your account"}</strong>.
             </p>
             <div className="modal-buttons">
               <button
                 type="button"
-                className="cancel-btn"
+                className="modal-cancel-btn"
                 onClick={() => setShowConfirmSignOut(false)}
               >
                 Cancel
               </button>
               <button
                 type="button"
-                className="confirm-btn"
+                className="modal-confirm-btn"
                 onClick={() => {
                   setShowConfirmSignOut(false);
                   logout();
                 }}
               >
-                Yes, Sign Out
+                Sign out
               </button>
             </div>
           </div>

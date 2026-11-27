@@ -1,43 +1,56 @@
 :root {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Premium Obsidian Dark Theme Palette */
-  --bg-primary: #07090e;
-  --bg-secondary: #0c1017;
-  --bg-card: rgba(18, 24, 38, 0.72);
-  --bg-card-hover: rgba(26, 34, 52, 0.85);
+  /* Matte Charcoal Developer Palette with Subtle Tactile Depth */
+  --bg-canvas: #090a0d;
+  --bg-surface: #111318;
+  --bg-surface-hover: #171a21;
+  --bg-elevated: #1b1e26;
+  --bg-input: #0c0d11;
+
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-highlight: rgba(99, 102, 241, 0.35);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: #f59e0b;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --shadow-card: 0 10px 28px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-elevated: 0 20px 44px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  /* Difficulty Accents */
-  --easy-color: #10b981;
-  --easy-bg: rgba(16, 185, 129, 0.12);
-  --easy-border: rgba(16, 185, 129, 0.3);
-  --easy-glow: rgba(16, 185, 129, 0.25);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Primary Accent (LeetCode Warm Amber) */
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-text: #090a0d;
+  --accent-soft: rgba(245, 158, 11, 0.12);
+  --accent-border: rgba(245, 158, 11, 0.32);
+
+  /* Semantic Difficulty Tokens */
+  --easy-color: #22c55e;
+  --easy-bg: rgba(34, 197, 94, 0.1);
+  --easy-border: rgba(34, 197, 94, 0.25);
 
   --medium-color: #f59e0b;
-  --medium-bg: rgba(245, 158, 11, 0.12);
-  --medium-border: rgba(245, 158, 11, 0.3);
-  --medium-glow: rgba(245, 158, 11, 0.25);
+  --medium-bg: rgba(245, 158, 11, 0.1);
+  --medium-border: rgba(245, 158, 11, 0.25);
 
-  --hard-color: #f43f5e;
-  --hard-bg: rgba(244, 63, 94, 0.12);
-  --hard-border: rgba(244, 63, 94, 0.3);
-  --hard-glow: rgba(244, 63, 94, 0.25);
+  --hard-color: #ef4444;
+  --hard-bg: rgba(239, 68, 68, 0.1);
+  --hard-border: rgba(239, 68, 68, 0.25);
 
-  /* Primary Brand Gradients */
-  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-  --brand-glow: rgba(139, 92, 246, 0.35);
-  --card-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
+  --danger-color: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.28);
+
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
 
   color-scheme: dark;
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -51,53 +64,57 @@
 
 html {
   overflow-x: hidden;
-  max-width: 100vw;
+  max-width: 100%;
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.18), transparent 70%),
-    radial-gradient(circle 600px at 90% 20%, rgba(168, 85, 247, 0.12), transparent),
-    radial-gradient(circle 500px at 10% 70%, rgba(56, 189, 248, 0.08), transparent);
-  background-attachment: fixed;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% -8%, rgba(245, 158, 11, 0.055), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(255, 255, 255, 0.025), transparent 60%);
   background-repeat: no-repeat;
   color: var(--text-primary);
+  line-height: 1.5;
   overflow-x: hidden;
-  max-width: 100vw;
+  max-width: 100%;
 }
 
-/* Custom Sleek Scrollbar */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Subtle Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.8);
+  background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: #272a34;
   border-radius: 9999px;
-  border: 2px solid transparent;
+  border: 2px solid var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: #3b3f4e;
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.35);
-  color: #fff;
+  background: rgba(245, 158, 11, 0.28);
+  color: #ffffff;
 }
 
 #root {
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
-  max-width: 100vw;
-  overflow-x: hidden;
 }

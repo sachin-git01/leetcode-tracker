@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ExternalLinkIcon, NoteIcon, StarIcon } from "./Icons";
 import "./ProblemCard.css";
 
 function ProblemCard({
@@ -19,6 +20,11 @@ function ProblemCard({
     setIsEditing(false);
   };
 
+  const handleStartEdit = () => {
+    setEditedTitle(problem.title);
+    setIsEditing(true);
+  };
+
   const slug = problem.title
     .toLowerCase()
     .trim()
@@ -31,18 +37,18 @@ function ProblemCard({
 
   return (
     <div className={`problem-row ${isFav ? "is-favorite-row" : ""}`}>
-      {/* Favorite Star Button */}
       {toggleFavorite && (
         <button
+          type="button"
           className={`fav-star-btn ${isFav ? "active" : ""}`}
           title={isFav ? "Remove from Favorites" : "Mark as Favorite"}
+          aria-label={isFav ? "Remove from Favorites" : "Mark as Favorite"}
           onClick={() => toggleFavorite(index)}
         >
-          {isFav ? "★" : "☆"}
+          <StarIcon size={15} filled={isFav} />
         </button>
       )}
 
-      {/* Primary Column: Title & LeetCode direct link */}
       <div className="problem-primary-col">
         {isEditing ? (
           <input
@@ -50,7 +56,10 @@ function ProblemCard({
             className="problem-edit-input"
             value={editedTitle}
             onChange={(e) => setEditedTitle(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && handleSave()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSave();
+              if (e.key === "Escape") setIsEditing(false);
+            }}
             autoFocus
           />
         ) : (
@@ -59,22 +68,20 @@ function ProblemCard({
             target="_blank"
             rel="noopener noreferrer"
             className="problem-title-link"
-            title={`Open "${problem.title}" on LeetCode ↗`}
+            title={`Open "${problem.title}" on LeetCode`}
           >
             <span className="problem-name-text">{problem.title}</span>
-            <span className="leetcode-pill">
-              LeetCode <span className="arrow-icon">↗</span>
+            <span className="leetcode-link-icon" aria-hidden="true">
+              <ExternalLinkIcon size={12} />
             </span>
           </a>
         )}
       </div>
 
-      {/* Topic Pill */}
       <div className="problem-topic-col">
         <span className="topic-pill">{problem.topic}</span>
       </div>
 
-      {/* Difficulty Chip */}
       <div className="problem-difficulty-col">
         <span className={`diff-chip ${diffClass}`}>
           <span className="diff-dot" />
@@ -82,30 +89,30 @@ function ProblemCard({
         </span>
       </div>
 
-      {/* Note Action */}
       <div className="problem-note-col">
         <button
+          type="button"
           className={`note-action-btn ${problem.note ? "has-note" : ""}`}
           title={problem.note ? "View / Edit Note" : "Add Note"}
           onClick={() => openNoteModal(index)}
         >
-          {problem.note ? "📝 Note" : "+ Note"}
+          <NoteIcon size={12} />
+          <span>{problem.note ? "Note" : "Add note"}</span>
         </button>
       </div>
 
-      {/* Edit & Delete Action Buttons */}
       <div className="problem-actions-col">
         {isEditing ? (
-          <button className="save-btn" onClick={handleSave} title="Save changes">
+          <button type="button" className="row-save-btn" onClick={handleSave} title="Save title">
             Save
           </button>
         ) : (
-          <button className="edit-btn" onClick={() => setIsEditing(true)} title="Edit problem title">
+          <button type="button" className="edit-btn" onClick={handleStartEdit} title="Edit problem title">
             Edit
           </button>
         )}
 
-        <button className="delete-btn" onClick={() => setDeleteIndex(index)} title="Delete problem">
+        <button type="button" className="delete-btn" onClick={() => setDeleteIndex(index)} title="Delete problem">
           Delete
         </button>
       </div>

@@ -1,75 +1,69 @@
+/* ==========================================================================
+   Problem Row Card — Compact Developer Table Row
+   ========================================================================== */
+
 .problem-row {
   display: grid;
-  grid-template-columns: auto 1fr auto auto auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
   align-items: center;
-  gap: 14px;
-  padding: 13px 18px;
-  margin-bottom: 8px;
-  border-radius: 14px;
-  background: rgba(18, 24, 38, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(12px);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .problem-row:hover {
-  transform: translateY(-2px);
-  background: rgba(26, 34, 52, 0.85);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45);
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
 }
 
 .problem-row.is-favorite-row {
-  border-left: 3px solid #f59e0b;
+  border-left: 2.5px solid var(--accent);
 }
 
-/* Star Favorite Button */
+/* Favorite Star Button */
 .fav-star-btn {
   background: transparent;
   border: none;
-  font-size: 17px;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
-  padding: 2px;
-  line-height: 1;
-  transition: transform 0.18s ease, color 0.18s ease;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
 }
 
-.fav-star-btn:hover {
-  color: #fbbf24;
-  transform: scale(1.2);
-}
-
+.fav-star-btn:hover,
 .fav-star-btn.active {
-  color: #f59e0b;
-  text-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+  color: var(--accent);
 }
 
-/* Primary Column: Title & LeetCode link */
+/* Title & LeetCode Link */
 .problem-primary-col {
   display: flex;
   align-items: center;
-  overflow: hidden;
-  padding-right: 6px;
   min-width: 0;
 }
 
 .problem-title-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  color: #f1f5f9;
-  font-weight: 600;
-  font-size: 14px;
+  gap: 6px;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 13.5px;
   text-decoration: none;
   max-width: 100%;
-  overflow: hidden;
-  transition: color 0.2s ease;
+  min-width: 0;
+  transition: color 0.15s ease;
 }
 
 .problem-title-link:hover {
-  color: #818cf8;
+  color: var(--accent-hover);
 }
 
 .problem-name-text {
@@ -78,49 +72,32 @@
   text-overflow: ellipsis;
 }
 
-.leetcode-pill {
+.leetcode-link-icon {
+  color: var(--text-muted);
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.3);
-  color: #fbbf24;
-  letter-spacing: 0.3px;
-  white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.problem-title-link:hover .leetcode-pill {
-  background: #f59e0b;
-  color: #0b0f19;
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
-}
-
-.leetcode-pill .arrow-icon {
-  font-size: 11px;
+.problem-title-link:hover .leetcode-link-icon {
+  color: var(--accent);
+  transform: translate(1px, -1px);
 }
 
 .problem-edit-input {
-  width: 95%;
-  padding: 6px 10px;
-  border: 1px solid rgba(99, 102, 241, 0.5);
-  border-radius: 8px;
-  background: #0f172a;
-  color: #f8fafc;
-  font-size: 13px;
-  font-family: inherit;
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid var(--border-focus);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 13.5px;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
-/* Topic Column */
+/* Topic Pill */
 .problem-topic-col {
-  text-align: center;
   flex-shrink: 0;
 }
 
@@ -128,17 +105,16 @@
   display: inline-block;
   font-size: 11px;
   font-weight: 500;
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 3px 9px;
+  color: var(--text-secondary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
   border-radius: 9999px;
   white-space: nowrap;
 }
 
-/* Difficulty Column */
+/* Difficulty Chip (shared with Landing preview) */
 .problem-difficulty-col {
-  text-align: center;
   flex-shrink: 0;
 }
 
@@ -147,9 +123,9 @@
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
   text-transform: capitalize;
   white-space: nowrap;
 }
@@ -161,68 +137,64 @@
 }
 
 .diff-chip.easy {
-  color: #34d399;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--easy-color);
+  background: var(--easy-bg);
+  border: 1px solid var(--easy-border);
 }
-.diff-chip.easy .diff-dot {
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
-}
+
+.diff-chip.easy .diff-dot { background: var(--easy-color); }
 
 .diff-chip.medium {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--medium-color);
+  background: var(--medium-bg);
+  border: 1px solid var(--medium-border);
 }
-.diff-chip.medium .diff-dot {
-  background: #f59e0b;
-  box-shadow: 0 0 6px #f59e0b;
-}
+
+.diff-chip.medium .diff-dot { background: var(--medium-color); }
 
 .diff-chip.hard {
-  color: #fb7185;
-  background: rgba(244, 63, 94, 0.12);
-  border: 1px solid rgba(244, 63, 94, 0.25);
-}
-.diff-chip.hard .diff-dot {
-  background: #f43f5e;
-  box-shadow: 0 0 6px #f43f5e;
+  color: var(--hard-color);
+  background: var(--hard-bg);
+  border: 1px solid var(--hard-border);
 }
 
-/* Note Action */
+.diff-chip.hard .diff-dot { background: var(--hard-color); }
+
+/* Note Button */
 .problem-note-col {
-  text-align: center;
   flex-shrink: 0;
 }
 
 .note-action-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #94a3b8;
-  padding: 4px 10px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
   white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .note-action-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #f8fafc;
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
 .note-action-btn.has-note {
-  background: rgba(245, 158, 11, 0.15);
-  border-color: rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
-  box-shadow: 0 0 8px rgba(245, 158, 11, 0.15);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
 }
 
-/* Action Buttons (Edit / Delete) */
+/* Row Actions */
 .problem-actions-col {
   display: flex;
   justify-content: flex-end;
@@ -231,55 +203,54 @@
 }
 
 .edit-btn,
-.save-btn,
+.row-save-btn,
 .delete-btn {
-  border: none;
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 600;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
-  font-family: inherit;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .edit-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .edit-btn:hover {
-  background: rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #a5b4fc;
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
 }
 
-.save-btn {
-  background: linear-gradient(135deg, #059669, #10b981);
-  color: white;
+.row-save-btn {
+  background: var(--easy-color);
+  border-color: var(--easy-color);
+  color: #052e16;
+  font-weight: 600;
 }
 
 .delete-btn {
-  background: rgba(244, 63, 94, 0.08);
-  border: 1px solid rgba(244, 63, 94, 0.2);
-  color: #fda4af;
+  color: var(--text-muted);
 }
 
 .delete-btn:hover {
-  background: rgba(244, 63, 94, 0.2);
-  border-color: rgba(244, 63, 94, 0.4);
-  color: #fff;
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: #fca5a5;
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Problem Row Layouts
+   Responsive Problem Row
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
   .problem-row {
-    grid-template-columns: auto 1fr auto auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 10px 12px;
   }
 
   .problem-topic-col {
@@ -289,137 +260,60 @@
 
 @media (max-width: 640px) {
   .problem-row {
-    display: grid;
-    grid-template-columns: auto auto 1fr auto;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
     grid-template-areas:
       "star title title title"
       ".    diff  note  actions";
-    align-items: center;
-    gap: 8px 8px;
+    gap: 9px 8px;
     padding: 11px 12px;
-    border-radius: 12px;
   }
 
   .fav-star-btn {
     grid-area: star;
-    align-self: center;
-    font-size: 16px;
-    padding: 0;
+    padding: 2px;
   }
 
   .problem-primary-col {
     grid-area: title;
-    min-width: 0;
-    width: 100%;
-    padding-right: 0;
   }
 
   .problem-title-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     width: 100%;
-    min-width: 0;
-    font-size: 13.5px;
-    gap: 6px;
-  }
-
-  .problem-name-text {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .leetcode-pill {
-    flex-shrink: 0;
-    font-size: 9px;
-    padding: 2px 6px;
-  }
-
-  .problem-topic-col {
-    display: none;
+    justify-content: space-between;
   }
 
   .problem-difficulty-col {
     grid-area: diff;
     justify-self: start;
-    align-self: center;
-    display: flex !important;
-  }
-
-  .diff-chip {
-    font-size: 10px;
-    padding: 2px 7px;
   }
 
   .problem-note-col {
     grid-area: note;
     justify-self: start;
-    align-self: center;
-    display: flex !important;
-  }
-
-  .note-action-btn {
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 6px;
   }
 
   .problem-actions-col {
     grid-area: actions;
     justify-self: end;
-    align-self: center;
-    gap: 4px;
-  }
-
-  .edit-btn,
-  .save-btn,
-  .delete-btn {
-    font-size: 10.5px;
-    padding: 4px 8px;
-    border-radius: 6px;
+    gap: 5px;
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   .problem-row {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "star title actions"
-      ".    diff  note";
-    gap: 6px 6px;
-    padding: 9px 10px;
-  }
-
-  .problem-name-text {
-    max-width: calc(100% - 68px);
-  }
-
-  .problem-actions-col {
-    grid-area: actions;
-    gap: 3px;
-  }
-
-  .problem-difficulty-col {
-    grid-area: diff;
+      "star title title"
+      ".    diff  note"
+      ".    actions actions";
+    gap: 8px;
   }
 
   .problem-note-col {
-    grid-area: note;
     justify-self: end;
   }
 
-  .edit-btn,
-  .save-btn,
-  .delete-btn {
-    padding: 3.5px 6px;
-    font-size: 10px;
-  }
-
-  .note-action-btn {
-    padding: 2.5px 6px;
-    font-size: 9.5px;
+  .problem-actions-col {
+    justify-self: start;
   }
 }

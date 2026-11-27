@@ -288,7 +288,15 @@ function App() {
       const data = await res.json();
       if (res.ok) {
         loadProblems();
-        alert(`Successfully imported ${data.problems?.length || importedList.length} problems.`);
+        const added = data.addedCount ?? data.problems?.length ?? 0;
+        const skipped = data.skippedCount ?? 0;
+        if (added === 0) {
+          alert(`No new problems added (${skipped} already in your tracker).`);
+        } else if (skipped > 0) {
+          alert(`Imported ${added} new problems (${skipped} duplicates skipped).`);
+        } else {
+          alert(`Successfully imported ${added} problems.`);
+        }
       } else {
         alert(data.error || "Failed to import problems");
       }

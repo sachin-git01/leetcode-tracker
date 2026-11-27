@@ -241,19 +241,51 @@ const problemController = {
         return res.status(400).json({ error: "Expected an array of problems" });
       }
 
-      const docsToInsert = problems.map((p) => ({
-        user: req.user._id,
-        title: (p.title || "Untitled").trim(),
-        topic: p.topic || "Array",
-        difficulty: p.difficulty || "Easy",
-        status: p.status || "Solved",
-        note: p.note || "",
-        isFavorite: Boolean(p.isFavorite),
-        leetcodeUrl: p.leetcodeUrl || SuggestionModel.getLeetCodeUrl(p.title || "")
-      }));
+      const existingProblems = await Problem.find({ user: req.user._id }).select("title leetcodeUrl");
+      const seenTitles = new Set();
+      const seenSlugs = new Set();
 
-      // Insert all
-      const inserted = await Problem.insertMany(docsToInsert);
+      for (const item of existingProblems) {
+        if (item.title) seenTitles.add(item.title.trim().toLowerCase());
+        const existingSlug = SuggestionModel.getSlug(item.leetcodeUrl || item.title);
+        if (existingSlug) seenSlugs.add(existingSlug);
+      }
+
+      const docsToInsert = [];
+      let skippedCount = 0;
+
+      for (const p of problems) {
+        const cleanTitle = typeof p?.title === "string" ? p.title.trim() : "";
+        if (!cleanTitle) {
+          skippedCount++;
+          continue;
+        }
+
+        const normalizedTitle = cleanTitle.toLowerCase();
+        const leetcodeUrl = p.leetcodeUrl || SuggestionModel.getLeetCodeUrl(cleanTitle);
+        const slug = SuggestionModel.getSlug(leetcodeUrl || cleanTitle);
+
+        if (seenTitles.has(normalizedTitle) || (slug && seenSlugs.has(slug))) {
+          skippedCount++;
+          continue;
+        }
+
+        seenTitles.add(normalizedTitle);
+        if (slug) seenSlugs.add(slug);
+
+        docsToInsert.push({
+          user: req.user._id,
+          title: cleanTitle,
+          topic: p.topic || "Array",
+          difficulty: p.difficulty || "Easy",
+          status: p.status || "Solved",
+          note: p.note || "",
+          isFavorite: Boolean(p.isFavorite),
+          leetcodeUrl
+        });
+      }
+
+      const inserted = docsToInsert.length > 0 ? await Problem.insertMany(docsToInsert) : [];
       const formatted = inserted.map((p) => ({
         id: p._id.toString(),
         title: p.title,
@@ -265,10 +297,16 @@ const problemController = {
         leetcodeUrl: p.leetcodeUrl
       }));
 
-      // Sync user stats after bulk import
-      await syncUserStats(req.user._id);
+      if (inserted.length > 0) {
+        await syncUserStats(req.user._id);
+      }
 
-      res.status(200).json({ message: "Problems Imported Successfully", problems: formatted });
+      res.status(200).json({
+        message: "Import completed",
+        addedCount: formatted.length,
+        skippedCount,
+        problems: formatted
+      });
     } catch (error) {
       console.error("Error in importProblems:", error);
       res.status(500).json({ error: "Failed to import problems", details: error.message });

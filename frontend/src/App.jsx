@@ -96,6 +96,7 @@ function App() {
       .catch((err) => console.error("Failed to load problems:", err));
     return () => {
       ignore = true;
+      setProblems([]);
     };
   }, [isAuthenticated, authHeader]);
 
@@ -186,9 +187,17 @@ function App() {
       headers: { "Content-Type": "application/json", ...authHeader },
       body: JSON.stringify(newProblem),
     })
-      .then((res) => res.json())
-      .then(() => loadProblems())
-      .catch((err) => console.error("Failed to add problem:", err));
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to add problem");
+        }
+        loadProblems();
+      })
+      .catch((err) => {
+        console.error("Failed to add problem:", err);
+        alert(err.message);
+      });
 
     setTitle("");
     setTopic("Array");

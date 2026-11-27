@@ -262,10 +262,10 @@
   .problem-row {
     grid-template-columns: auto auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "star title title title"
-      ".    diff  note  actions";
-    gap: 9px 8px;
-    padding: 11px 12px;
+      "star title title   title"
+      "diff note  actions actions";
+    gap: 8px 6px;
+    padding: 10px 11px;
   }
 
   .fav-star-btn {
@@ -299,21 +299,28 @@
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 420px) {
   .problem-row {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "star title title"
-      ".    diff  note"
-      ".    actions actions";
-    gap: 8px;
+    padding: 9px 10px;
+    gap: 8px 5px;
   }
 
-  .problem-note-col {
-    justify-self: end;
+  .diff-chip {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+
+  .note-action-btn,
+  .edit-btn,
+  .row-save-btn,
+  .delete-btn {
+    min-height: 26px;
+    font-size: 11px;
+    padding: 3px 7px;
+    gap: 4px;
   }
 
   .problem-actions-col {
-    justify-self: start;
+    gap: 4px;
   }
 }

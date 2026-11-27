@@ -58,19 +58,15 @@ const authController = {
           name: name || email.split("@")[0],
           picture: picture || ""
         });
-
-        // Pre-seed a welcome starter problem for first-time user
-        await Problem.create({
-          user: user._id,
-          title: "Two Sum",
-          topic: "Array",
-          difficulty: "Easy",
-          note: "Welcome to your personal LeetCode Tracker! Hash Map complement lookup in O(N).",
-          isFavorite: true,
-          status: "Solved"
-        });
       } else {
-        // Keep profile info fresh
+        // Keep profile info & stats fresh
+        const [totalSolved, easyCount, mediumCount, hardCount] = await Promise.all([
+          Problem.countDocuments({ user: user._id }),
+          Problem.countDocuments({ user: user._id, difficulty: "Easy" }),
+          Problem.countDocuments({ user: user._id, difficulty: "Medium" }),
+          Problem.countDocuments({ user: user._id, difficulty: "Hard" })
+        ]);
+
         let needsSave = false;
         if (!user.googleId) {
           user.googleId = googleId;
@@ -82,6 +78,18 @@ const authController = {
         }
         if (name && user.name !== name) {
           user.name = name;
+          needsSave = true;
+        }
+        if (
+          user.totalSolved !== totalSolved ||
+          user.easyCount !== easyCount ||
+          user.mediumCount !== mediumCount ||
+          user.hardCount !== hardCount
+        ) {
+          user.totalSolved = totalSolved;
+          user.easyCount = easyCount;
+          user.mediumCount = mediumCount;
+          user.hardCount = hardCount;
           needsSave = true;
         }
         if (needsSave) await user.save();

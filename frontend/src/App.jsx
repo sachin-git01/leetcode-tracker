@@ -258,7 +258,7 @@ function App() {
   const toggleTopic = (topicName) => {
     setOpenTopics((prev) => ({
       ...prev,
-      [topicName]: !(prev[topicName] ?? true),
+      [topicName]: !(prev[topicName] ?? false),
     }));
   };
 
@@ -847,7 +847,7 @@ function App() {
             <div className="topics-container">
               {topics.map((topicName) => {
                 const topicProblems = groupedByTopic[topicName];
-                const isOpen = openTopics[topicName] ?? true;
+                const isOpen = openTopics[topicName] ?? false;
 
                 const counts = DIFFICULTIES.reduce((acc, diff) => {
                   acc[diff] = topicProblems.filter((i) => i.problem.difficulty === diff).length;
